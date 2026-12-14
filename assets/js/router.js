@@ -1,0 +1,91 @@
+/* Router multipage: sesi peran, persistensi data prototype, boot per halaman.
+   Setiap halaman HTML terpisah memuat app.js yang sama + komponen bersama;
+   file ini menentukan view yang dibuka dan navigasi antar file. */
+(function(){
+var BASE=window.__BASE__||"./", BOOT=window.__BOOT__||{view:"pin"};
+var DATA_KEY="sehari-data-v1", SES_KEY="sehari-session";
+function ses(){try{return JSON.parse(sessionStorage.getItem(SES_KEY)||"null")}catch(e){return null}}
+/* ---- persistensi data contoh/CRUD antar halaman (localStorage) ---- */
+var KEYS=["EVENTS","LEADS","CREW_DB","APPROVALS","GALERI_LP","LAYANAN_LP","FORM_KONSULTASI","GUESTS","WISHES"];
+function rebase(v){
+  if(typeof v==="string")return v.indexOf("assets/")===0?BASE+v:v;
+  if(Array.isArray(v))return v.map(rebase);
+  if(v&&typeof v==="object"){var o={};for(var k in v)o[k]=rebase(v[k]);return o}
+  return v;
+}
+try{
+  var saved=JSON.parse(localStorage.getItem(DATA_KEY)||"null");
+  if(saved)KEYS.forEach(function(k){if(saved[k]!==undefined)window[k]=rebase(saved[k])});
+}catch(e){}
+function persist(){
+  try{
+    var out={};KEYS.forEach(function(k){out[k]=window[k]});
+    var json=JSON.stringify(out).replace(/(?:\.\.\/|\.\/)+assets\//g,"assets/");
+    localStorage.setItem(DATA_KEY,json);
+  }catch(e){}
+}
+window.__persistSehari=persist;
+setInterval(persist,1500);
+window.addEventListener("beforeunload",persist);
+document.addEventListener("click",function(){setTimeout(persist,350)},true);
+document.addEventListener("change",function(){setTimeout(persist,350)},true);
+
+/* ---- navigasi antar file ---- */
+var FILE={ringkasan:"ringkasan.html",acara:"acara.html",lead:"lead.html",persetujuan:"persetujuan.html",
+  laporan:"laporan.html",crew:"crew.html",rundown:"rundown.html",harih:"hari-h.html",galeri:"galeri.html",
+  layanan:"layanan.html",pesan:"pesan-konsultasi.html",form:"form-konsultasi.html",
+  tugas:"tugas.html",rundownc:"rundown.html"};
+var _goPage=window.goPage;
+window.goPage=function(p){
+  if(BOOT.view==="dash"&&!window.__booting&&p!==BOOT.page&&FILE[p]){
+    persist();
+    location.href=BASE+BOOT.role+"/"+FILE[p];
+    return;
+  }
+  return _goPage(p);
+};
+/* kartu ringkasan memakai data-goto -> goPage (sudah diarahkan ke file) */
+document.addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-goto]"):null;
+  if(b&&BOOT.view==="dash"){ev.preventDefault();window.goPage(b.dataset.goto)}
+},true);
+
+/* ---- boot per halaman ---- */
+var s=ses();
+if(BOOT.view==="pin"){
+  show("view-pin");
+}else if(BOOT.view==="dash"){
+  if(!s||s.role!==BOOT.role){location.replace(BASE+"index.html");return}
+  state.role=BOOT.role;state.page=BOOT.page;
+  if(s.eventId&&evById(s.eventId))state.eventId=s.eventId;
+  if(BOOT.role==="crew"){
+    var cu=CREW_DB.find(function(c){return c.pin===s.crewPin&&c.aktif});
+    if(!cu){location.replace(BASE+"index.html");return}
+    state.crewUser=cu;
+  }
+  window.__booting=true;buildDash();show("view-dash");_goPage(BOOT.page);window.__booting=false;
+}else if(BOOT.view==="scan"){
+  if(!s||s.role!=="scan"){location.replace(BASE+"index.html");return}
+  if(s.eventId)state.scanEventId=s.eventId;
+  renderScan();show("view-scan");
+}else if(BOOT.view==="planner"){
+  state.clientEventId=BOOT.eventId;state.eventId=BOOT.eventId;
+  var e=evById(BOOT.eventId);
+  if(s&&s.role==="client"&&s.eventId===BOOT.eventId&&e&&e.clientPin){
+    buildClient();show("view-client");
+  }else{
+    openClientLogin(BOOT.eventId);
+  }
+}else if(BOOT.view==="invite"){
+  var q=new URLSearchParams(location.search);
+  var to=q.get("to")||q.get("untuk")||"Bapak/Ibu/Saudara/i";
+  var code=q.get("code")||"";
+  var ev2=evById(BOOT.eventId);
+  var gs=guestsOf(BOOT.eventId),g=null;
+  for(var i=0;i<gs.length;i++){if(gs[i].n.toLowerCase()===String(to).toLowerCase()||(code&&gs[i].code===code))g=gs[i]}
+  if(!g)g={n:String(to),code:code||"DWI-001",attended:false,rsvp:"",vip:false};
+  state.clientEventId=BOOT.eventId;
+  openInvitation(ev2,g);
+}
+persist();
+})();

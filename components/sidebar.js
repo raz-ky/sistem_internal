@@ -1,0 +1,2 @@
+/* Komponen bersama — satu sumber untuk semua halaman */
+(function(){var el=document.getElementById("cmp-sidebar");if(!el)return;el.outerHTML="<aside class=\"sidebar\">\n<div class=\"brand\"><img src=\"@@BASE@@assets/img/img-fe5f768cc5dc.jpg\" alt=\"Logo Sehari\"><div><b>SEHARI ORGANIZE</b><span>INTERNAL WO</span></div></div>\n<div id=\"sideMenus\"></div>\n<div class=\"side-foot\"><div class=\"snav\"><button id=\"btnLogout\">\u21a9 Keluar dari akun</button></div></div>\n</aside>".replace(/@@BASE@@/g,window.__BASE__||"./");})();

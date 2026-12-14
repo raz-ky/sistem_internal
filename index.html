@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="./assets/img/favicon.webp">
+<title>Panel Masuk — Sehari Organize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="./assets/css/app.css">
+<script>window.__BASE__="./";window.__BOOT__={"view": "pin"};</script>
+</head><body>
+<div class="view active" id="view-pin"><div class="pin-wrap"><div class="pin-card">
+<div class="logo-row"><img src="./assets/img/img-fe5f768cc5dc.jpg" alt="Logo Sehari Organize"><div><b style="font-size:1.15rem;letter-spacing:.02em">SEHARI ORGANIZE</b><div class="small muted" style="letter-spacing:.18em;font-size:.64rem;font-weight:800">SISTEM INTERNAL WO</div></div></div>
+<h2 style="margin-top:10px">Panel Admin Sehari</h2>
+<p class="small muted" style="margin-top:6px">Pilih peranmu dulu, lalu masukkan PIN peran tersebut. Setiap peran hanya melihat data sesuai haknya. Client masuk lewat link khusus acaranya, bukan dari panel ini.</p>
+<div id="roleList">
+<button class="role-opt sel" data-role="owner"><b>Owner</b><span>Ringkasan usaha, progres client, laporan keuangan, persetujuan &amp; crew</span></button>
+<button class="role-opt" data-role="admin"><b>Admin</b><span>Lead, acara, rundown, Mode Hari H &amp; konten landing page</span></button>
+<button class="role-opt" data-role="crew"><b>Crew</b><span>Masuk dengan PIN pribadi dari Owner — tugas &amp; rundown acara yang ditugaskan</span></button>
+<button class="role-opt" data-role="scan"><b>Scan QR Tamu</b><span>Meja penerima tamu — check-in kehadiran hari H</span></button>
+</div>
+<input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN 4 digit">
+<div class="pin-err" id="pinErr">PIN salah untuk peran yang dipilih. Coba lagi.</div>
+<div class="pin-actions"><button class="btn btn-ghost" id="pinCancel">Batal</button><button class="btn btn-gold" id="pinGo">Masuk Panel</button></div>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/scan.js"></script>
+<script src="./assets/js/router.js"></script>
+</body></html>

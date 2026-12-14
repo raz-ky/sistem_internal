@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="../assets/img/favicon.webp">
+<title>Scan Tamu — Sehari Organize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>window.__BASE__="../";window.__BOOT__={"view": "scan"};</script>
+</head><body>
+<div class="view" id="view-scan"><div style="max-width:760px;margin:0 auto;padding:20px 16px 48px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center"><img src="../assets/img/img-fe5f768cc5dc.jpg" alt="Logo" style="width:44px;height:44px;border-radius:12px;object-fit:cover"><div><b>Scan QR Tamu</b><div class="small muted">Meja penerima · Sehari Organize</div></div></div><button class="btn btn-ghost btn-sm" id="scanBack">← Kembali ke Panel</button></div>
+<div class="panel" style="margin-top:16px;text-align:center">
+<label class="fl" style="text-align:left">Acara yang sedang di-scan</label>
+<select id="scanEventSel"></select>
+<p class="small muted" style="margin-top:6px">Hanya acara yang belum selesai yang tampil. Acara selesai tidak muncul di pilihan.</p>
+<div style="margin-top:16px"><video class="scanvid" id="scanVideo" playsinline muted></video><canvas id="scanCanvas" width="640" height="640" style="display:none"></canvas></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" id="camStart">Nyalakan Kamera</button><button class="btn btn-ghost" id="camStop">Matikan Kamera</button></div>
+<p class="small muted" id="camNote" style="margin-top:8px">Kamera memakai getUserMedia. Di HP, izinkan akses kamera saat diminta.</p>
+<div style="border-top:1px dashed var(--line);margin-top:18px;padding-top:14px">
+<label class="fl" style="text-align:left">Cadangan: masukkan kode tamu manual</label>
+<div class="addrow"><input type="text" id="manualCode" placeholder="Contoh: DWI-001"><button class="btn btn-gold" id="manualGo">Check-in</button></div>
+<p class="small muted" style="text-align:left;margin-top:6px">Kode tamu ada di undangan digital masing-masing tamu, di bawah QR-nya.</p></div>
+<div id="scanResult"></div>
+<div class="panel" style="margin-top:16px;background:var(--sage2)"><b>Kehadiran acara ini: <span id="scanCount">0</span> tamu sudah check-in</b><div id="scanList" class="small" style="margin-top:8px;text-align:left"></div></div>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/scan.js"></script>
+<script src="../assets/js/router.js"></script>
+</body></html>

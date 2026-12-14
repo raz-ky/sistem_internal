@@ -6,7 +6,7 @@ var BASE=window.__BASE__||"./", BOOT=window.__BOOT__||{view:"pin"};
 var DATA_KEY="sehari-data-v1", SES_KEY="sehari-session";
 function ses(){try{return JSON.parse(sessionStorage.getItem(SES_KEY)||"null")}catch(e){return null}}
 /* ---- persistensi data contoh/CRUD antar halaman (localStorage) ---- */
-var KEYS=["EVENTS","LEADS","CREW_DB","APPROVALS","GALERI_LP","LAYANAN_LP","FORM_KONSULTASI","GUESTS","WISHES"];
+var KEYS=["EVENTS","LEADS","CREW_DB","APPROVALS","GALERI_LP","LAYANAN_LP","FORM_KONSULTASI","GUESTS","WISHES","GIFTS"];
 function rebase(v){
   if(typeof v==="string")return v.indexOf("assets/")===0?BASE+v:v;
   if(Array.isArray(v))return v.map(rebase);
@@ -70,6 +70,14 @@ if(BOOT.view==="pin"){
   renderScan();show("view-scan");
 }else if(BOOT.view==="planner"){
   state.clientEventId=BOOT.eventId;state.eventId=BOOT.eventId;
+  var cpq=new URLSearchParams(location.search).get("cp");
+  state.cpage=BOOT.cpage||cpq||"beranda";
+  var _goCPage=window.goCPage;
+  window.goCPage=function(p){
+    if(p==="gift"&&BOOT.cpage!=="gift"){persist();location.href="gift-ucapan.html";return}
+    if(p!=="gift"&&BOOT.cpage==="gift"){persist();location.href="index.html?cp="+encodeURIComponent(p);return}
+    return _goCPage(p);
+  };
   var e=evById(BOOT.eventId);
   if(s&&s.role==="client"&&s.eventId===BOOT.eventId&&e&&e.clientPin){
     buildClient();show("view-client");

@@ -42,6 +42,7 @@ crew/tugas.html             Tugas crew (masuk pakai PIN pribadi)
 crew/rundown.html           Rundown crew
 scan/index.html             Scan QR tamu (tanpa tab bar/hamburger)
 planner/<slug>/index.html   Wedding planner client (URL per pasangan)
+planner/<slug>/gift-ucapan.html  Gift & Ucapan tamu per client
 undangan/<slug>/index.html  Undangan digital tamu
 undangan/<slug>/<nama-tamu>  Link pendek per tamu (rewrite vercel.json)
 components/                 sidebar.js, header.js, tabbar.js, client-header.js, client-nav.js
@@ -65,7 +66,7 @@ assets/audio/               3 lagu MP3 undangan
 
 Di Admin → Acara → **Buat Akses Client**, link `planner/<slug-pasangan>/` + PIN client
 6 digit tampil siap disalin/dikirim via WhatsApp. Di portal client, daftar tamu
-menghasilkan link pendek `undangan/<slug-pasangan>/<slug-nama-tamu>` per tamu (sapaan Bapak/Ibu dibuang dari slug). File `vercel.json` di root berisi rewrite `undangan/:couple/:guest` ke halaman undangan pasangan tersebut; di hosting lain buat aturan rewrite yang setara. Format lama `?to=&code=` tetap diterima.
+menghasilkan link pendek `undangan/<slug-pasangan>/<slug-nama-tamu>` per tamu (sapaan Bapak/Ibu dibuang dari slug). Ucapan/RSVP dan konfirmasi gift yang tamu kirim dari undangan masuk ke halaman **Gift & Ucapan** planner client (`planner/<slug>/gift-ucapan.html`, menu di hamburger mobile/nav desktop). File `vercel.json` di root berisi rewrite `undangan/:couple/:guest` ke halaman undangan pasangan tersebut; di hosting lain buat aturan rewrite yang setara. Format lama `?to=&code=` tetap diterima.
 
 ## PIN demo
 

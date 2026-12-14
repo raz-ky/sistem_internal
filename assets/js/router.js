@@ -78,12 +78,26 @@ if(BOOT.view==="pin"){
   }
 }else if(BOOT.view==="invite"){
   var q=new URLSearchParams(location.search);
-  var to=q.get("to")||q.get("untuk")||"Bapak/Ibu/Saudara/i";
+  /* Link pendek undangan/<slug-pasangan>/<slug-nama-tamu>:
+     Vercel rewrite meneruskan ?guest=<slug>; lokal path segmen terakhir juga dibaca.
+     Format lama ?to=&code= tetap diterima. */
+  var guestSlugParam=q.get("guest")||"";
+  if(!guestSlugParam){
+    var seg=location.pathname.replace(/\/+$/,"").split("/").filter(Boolean);
+    var ui=seg.lastIndexOf("undangan");
+    if(ui>=0&&seg.length>ui+2&&seg[seg.length-1]!=="index.html")guestSlugParam=decodeURIComponent(seg[seg.length-1]);
+  }
+  var to=q.get("to")||q.get("untuk")||"";
   var code=q.get("code")||"";
   var ev2=evById(BOOT.eventId);
   var gs=guestsOf(BOOT.eventId),g=null;
-  for(var i=0;i<gs.length;i++){if(gs[i].n.toLowerCase()===String(to).toLowerCase()||(code&&gs[i].code===code))g=gs[i]}
-  if(!g)g={n:String(to),code:code||"DWI-001",attended:false,rsvp:"",vip:false};
+  for(var i=0;i<gs.length;i++){
+    if((code&&gs[i].code===code)||(to&&gs[i].n.toLowerCase()===String(to).toLowerCase())||(guestSlugParam&&typeof guestSlug==="function"&&guestSlug(gs[i])===guestSlugParam))g=gs[i];
+  }
+  if(!g){
+    var pretty=guestSlugParam?guestSlugParam.split("-").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(" "):"";
+    g={n:String(to||pretty||"Bapak/Ibu/Saudara/i"),code:code||"DWI-001",attended:false,rsvp:"",vip:false};
+  }
   state.clientEventId=BOOT.eventId;
   openInvitation(ev2,g);
 }

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/undangan/:couple/:guest",
+      "destination": "/undangan/:couple/index.html?guest=:guest"
+    }
+  ]
+}

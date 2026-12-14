@@ -211,10 +211,7 @@ select.evmini{width:auto}
 .monogram{width:88px;height:88px;border-radius:50%;border:2px solid #D9C08A;outline:1px solid rgba(217,192,138,.5);outline-offset:5px;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:1.3rem;color:#F4F8FC;background:rgba(255,255,255,.08);margin:0 auto}
 .cd-chip{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.16));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);color:var(--iv-main);box-shadow:0 10px 26px rgba(18,40,63,.18)}
 .cd-chip span{color:var(--iv-accent)}
-.gift-card{overflow:hidden}
-.gift-card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:2px;background:linear-gradient(110deg,var(--iv-accent),transparent 30%,var(--iv-accent2) 50%,transparent 70%,var(--iv-accent));background-size:250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:shimmerMove 3.4s linear infinite;pointer-events:none}
 @keyframes shimmerMove{to{background-position:-250% 0}}
-@media(prefers-reduced-motion:reduce){.gift-card::before{animation:none}}
 .wishes-wall{max-height:330px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
 .eticket{background:var(--iv-card);border:1.5px solid var(--iv-accent);border-radius:20px;overflow:hidden;margin-top:6px;box-shadow:0 16px 36px rgba(18,40,63,.2);text-align:center}
 .eticket .et-head{background:linear-gradient(120deg,var(--iv-deep),var(--iv-main));color:#F4F8FC;padding:16px}
@@ -361,8 +358,6 @@ select.evmini{width:auto}
 .story-mini img{width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px}
 .story-mini.l{margin-right:auto}.story-mini.r{margin-left:auto}
 /* Amplop mengembang */
-.gift-hidden{display:none}
-.gift-hidden.open{display:block;animation:fade .35s ease both}
 /* RSVP Premium 03 */
 .rsvp-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rsvp-toggle button{min-height:48px;border-radius:12px;border:1.5px solid rgba(241,230,210,.4);background:rgba(255,255,255,.06);color:#F1E6D2;font-weight:800;cursor:pointer;font-family:"Plus Jakarta Sans",sans-serif}
@@ -835,7 +830,7 @@ textarea.story-ta{min-height:132px;line-height:1.55}
 .tabbar button .tb-lbl{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.1}
 @media(max-width:1023px){.evsel select{font-size:.86rem;min-width:0;width:100%}.evsel label{flex:none}}
 
-/* === Perbaikan 15 Des: anti-geser horizontal, card acara terpilih, Gift & Ucapan === */
+/* === Perbaikan 15 Des: anti-geser horizontal, card acara terpilih, Ucapan & RSVP === */
 /* Akar geser di Safari iOS: drawer kanan translateX(105%) + shadow menciptakan
    area scroll horizontal; kunci overflow-x di html/body (clip menjaga sticky). */
 html,body{overflow-x:clip;max-width:100%}
@@ -871,19 +866,13 @@ input,select,textarea{max-width:100%;min-width:0}
 }
 /* Panel masuk planner tanpa tombol Batal */
 .pin-actions-single{grid-template-columns:1fr}
-/* Gift & Ucapan planner */
-.gift-row{align-items:flex-start}
-.gift-main{min-width:0;overflow-wrap:anywhere}
-.gift-amt{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;text-align:right}
+/* Ucapan & RSVP planner */
 .wish-item{padding:12px 0;border-bottom:1px dashed var(--line);min-width:0;overflow-wrap:anywhere}
 .wish-item:last-child{border-bottom:0}
 .wish-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.gift-confirm select,.gift-confirm input{width:100%}
 @media(max-width:430px){
- .gift-amt b{font-size:.95rem}
- .kpi .kv{overflow-wrap:anywhere}
+  .kpi .kv{overflow-wrap:anywhere}
 }
 @media(max-width:1023px){#topLogout{display:none}body.crew-mode #topLogout{display:inline-flex;flex:none}}
 @media(min-width:1024px){.client-nav{flex-wrap:wrap;justify-content:center;overflow-x:visible}.client-nav button{padding:9px 11px;font-size:.9rem}}
 @media(min-width:1024px) and (max-width:1279px){.client-nav button{padding:8px 8px;font-size:.84rem}}
-.gift-row{flex-wrap:nowrap}.gift-main{flex:1 1 auto}
